@@ -1,4 +1,4 @@
- 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -212,7 +212,10 @@ footer{
     <b>4.</b> Siempre
   </div>
   <p><b>15 afirmaciones | 5 competencias | 5 minutos aproximadamente</b></p>
-  <p>Tus respuestas no se envían ni se almacenan en un servidor.</p>
+  <p>Tu evaluación se vinculará a tu código individual. Se guardarán tu nombre y los puntajes por competencia y generales en Google Sheets para el seguimiento del programa.</p>
+  <label for="accessCode"><b>Código individual de acceso</b></label>
+  <input id="accessCode" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" style="display:block;width:100%;padding:12px;margin:10px 0;border:1px solid #aab8ca;border-radius:8px;font-size:16px" required>
+  <p id="accessStatus" role="alert"></p>
   <button onclick="start()">Comenzar evaluación</button>
 </section>
 
@@ -289,8 +292,14 @@ const labels=["Nunca","Pocas veces","Frecuentemente","Siempre"];
 let answers=Array(15).fill(0);
 let page=0;
 let report="";
+const endpoint="https://script.google.com/macros/s/AKfycbwJEPpLauq-yNZ9SDBbZxYcH162o0n78wIkTXVtQ0s-P4f_tmUTK42KWiH_yu5bwD3tYg/exec";
+let accessCode="";
+let sending=false;
 
 function start(){
+  accessCode=document.getElementById("accessCode").value.trim().toUpperCase();
+  if(!accessCode){document.getElementById("accessStatus").textContent="Ingresa tu código individual.";return;}
+  document.getElementById("accessStatus").textContent="";
   document.getElementById("intro").hidden=true;
   document.getElementById("test").hidden=false;
   render();
@@ -334,8 +343,8 @@ function render(){
   html+=`<div class="navigation">
   <button class="secondary" onclick="previous()" ${page===0?"disabled":""}>Anterior</button>
   <button id="next" onclick="nextPage()">
-  ${page===4?"Ver mi resultado":"Siguiente"}
-  </button></div>`;
+  ${page===4?"Registrar y ver mi resultado":"Siguiente"}
+  </button></div><p id="sendStatus" role="status" aria-live="polite"></p>`;
 
   document.getElementById("questions").innerHTML=html;
   update();
@@ -354,7 +363,38 @@ function previous(){
 function nextPage(){
   if(!answers.slice(page*3,page*3+3).every(v=>v>0))return;
   if(page<4){page++;render();}
-  else{showResults();}
+  else{submitEvaluation();}
+}
+
+async function submitEvaluation(){
+  if(sending || !answers.every(v=>Number.isInteger(v)&&v>=1&&v<=4))return;
+  sending=true;
+  const controls=document.querySelectorAll("#questions button,#questions input");
+  controls.forEach(el=>el.disabled=true);
+  const status=document.getElementById("sendStatus");
+  status.textContent="Registrando evaluación…";
+  try{
+    const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({codigo:accessCode,respuestas:answers}),redirect:"follow"});
+    if(!response.ok)throw new Error("Respuesta HTTP inesperada");
+    const data=await response.json();
+    if(data.ok!==true){
+      status.textContent=data.mensaje||"No se pudo registrar la evaluación.";
+      const change=document.createElement("button");
+      change.type="button";change.className="secondary";change.textContent="Cambiar código";
+      change.onclick=()=>{const value=window.prompt("Ingresa tu código individual:","");if(value&&value.trim()){accessCode=value.trim().toUpperCase();status.textContent="Código actualizado. Puedes intentar registrar nuevamente.";}};
+      status.appendChild(document.createElement("br"));status.appendChild(change);
+      return;
+    }
+    accessCode="";
+    document.getElementById("accessCode").value="";
+    showResults();
+  }catch(error){
+    status.textContent="No se pudo confirmar el registro. Consulta al administrador antes de volver a enviar; es posible que ya se haya guardado.";
+  }finally{
+    sending=false;
+    controls.forEach(el=>el.disabled=false);
+    update();
+  }
 }
 
 function showResults(){
@@ -366,12 +406,13 @@ function showResults(){
   const total=scores.reduce((a,b)=>a+b,0);
 
   let level="";
-  if(total>=51)level="Comunicación consolidada";
+  if(total>=51)level="Comunicación sobresaliente";
   else if(total>=41)level="Comunicación favorable";
   else if(total>=31)level="Comunicación en desarrollo";
-  else level="Áreas prioritarias de mejora";
+  else level="Comunicación con áreas de oportunidad";
 
   let html=`<div class="score">
+  <div>✓ Evaluación registrada correctamente</div>
   RESULTADO INDIVIDUAL
   <strong>${total}/60</strong>
   <h2>${level}</h2>
@@ -421,10 +462,10 @@ function showResults(){
 
   <div class="recommendation">
   <b>Interpretación del resultado general</b><br>
-  51–60: Comunicación consolidada<br>
+  51–60: Comunicación sobresaliente<br>
   41–50: Comunicación favorable<br>
   31–40: Comunicación en desarrollo<br>
-  15–30: Áreas prioritarias de mejora
+  15–30: Comunicación con áreas de oportunidad
   </div>
 
   <p class="legend">Esta autoevaluación tiene fines didácticos y de desarrollo personal. No es una prueba psicométrica validada.</p>
@@ -434,7 +475,7 @@ function showResults(){
   <button class="secondary" onclick="window.print()">Imprimir / PDF</button>
   </div>
   <div class="navigation">
-  <button class="secondary" onclick="resetTest()">Reiniciar evaluación</button>
+  <button class="secondary" onclick="resetTest()">Volver al inicio</button>
   </div>
   <p id="copyStatus" role="status"></p>`;
 
@@ -454,6 +495,8 @@ async function copyResult(){
 }
 
 function resetTest(){
+  accessCode="";
+  document.getElementById("accessCode").value="";
   answers=Array(15).fill(0);
   page=0;
   report="";
