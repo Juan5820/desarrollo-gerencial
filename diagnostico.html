@@ -1,1 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico Gerencial 2027</title>
 
+<style>
+:root {
+  --azul: #102b50;
+  --amarillo: #facc15;
+  --gris: #64748b;
+  --fondo: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  font-family: Arial, sans-serif;
+  color: var(--azul);
+}
+header {
+  background: var(--azul);
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+  border-bottom: 6px solid var(--amarillo);
+}
+header h1 { font-size: 26px; margin: 12px 0; }
+header p { margin: 8px 0; }
+.etiqueta {
+  color: var(--amarillo);
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 13px;
+}
+main {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+.tarjeta {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 5px 25px #102b5012;
+}
+h2 { margin-top: 0; }
+p, li { line-height: 1.6; }
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 17px;
+  margin: 12px 0;
+}
+button {
+  background: var(--azul);
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 14px 22px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.principal {
+  background: var(--amarillo);
+  color: var(--azul);
+}
+.completo { width: 100%; }
+.oculto { display: none !important; }
+.metricas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+.metrica {
+  background: #f1f5f9;
+  border-radius: 10px;
+  padding: 16px 5px;
+  text-align: center;
+}
+.metrica strong {
+  display: block;
+  font-size: 26px;
+  margin-bottom: 5px;
+}
+.metrica span {
+  color: var(--gris);
+  font-size: 13px;
+}
+.barra {
+  height: 10px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin: 12px 0 24px;
+}
+.relleno {
+  height: 100%;
+  background: #eab308;
+  transition: width .2s;
+}
+.opcion {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: white;
+  color: var(--azul);
+  border: 2px solid #e2e8f0;
+  padding: 17px;
+  margin: 12px 0;
+  font-weight: normal;
+  line-height: 1.5;
+}
+.opcion:hover { border-color: #94a3b8; }
+.seleccionada {
+  background: #fef9c3;
+  border-color: #eab308;
+  font-weight: bold;
+}
+.navegacion {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 25px;
+}
+.error {
+  color: #b91c1c;
+  font-weight: bold;
+}
+.resultado {
+  background: var(--azul);
+  color: white;
+  text-align: center;
+  padding: 25px;
+  border-radius: 14px;
+  margin: 20px 0;
+}
+.puntaje {
+  font-size: 54px;
+  font-weight: bold;
+  color: var(--amarillo);
+}
+.competencia {
+  margin: 18px 0;
+}
+.linea {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+footer {
+  text-align: center;
+  color: var(--gris);
+  font-size: 12px;
+  padding: 25px;
+}
+@media(max-width: 600px) {
+  .tarjeta { padding: 19px; }
+  header h1 { font-size: 22px; }
+  .opcion { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="etiqueta">ESCUELA DE LIDERAZGO GERENCIAL 2027</div>
+  <h1>Evaluación Diagnóstica Integral</h1>
+  <p>Distrito Mexicali 1 | Gerentes de Farmacia</p>
+  <p>Enero – Mayo 2027</p>
+</header>
+
+<main>
+
+<section id="inicio" class="tarjeta">
+  <h2>Conoce tu perfil gerencial</h2>
+  <p>Esta evaluación tiene como propósito identificar tus fortalezas y oportunidades de desarrollo antes de iniciar nuestro programa de capacitación.</p>
+
+  <div class="metricas">
+    <div class="metrica">
+      <strong>40</strong>
+      <span>Preguntas</span>
+    </div>
+    <div class="metrica">
+      <strong>10</strong>
+      <span>Competencias</span>
+    </div>
+    <div class="metrica">
+      <strong>30</strong>
+      <span>Minutos aprox.</span>
+    </div>
+  </div>
+
+  <h3>Instrucciones</h3>
+  <ul>
+    <li>Lee cuidadosamente cada situación.</li>
+    <li>Selecciona la alternativa que consideres más adecuada.</li>
+    <li>Responde de manera individual y sin consultar materiales.</li>
+    <li>La evaluación tiene un propósito formativo.</li>
+    <li>Solo se permite un registro por participante.</li>
+  </ul>
+
+  <label for="codigo"><strong>Código individual de acceso</strong></label>
+  <input id="codigo" type="password"
+    placeholder="Ingresa tu código"
+    autocomplete="off">
+
+  <p id="errorInicio" class="error"></p>
+
+  <button class="principal completo" onclick="comenzar()">
+    Iniciar evaluación
+  </button>
+</section>
+
+<section id="evaluacion" class="tarjeta oculto">
+  <div class="linea">
+    <strong id="contador"></strong>
+    <span id="avance"></span>
+  </div>
+
+  <div class="barra">
+    <div id="progreso" class="relleno"></div>
+  </div>
+
+  <h2 id="pregunta"></h2>
+  <div id="opciones"></div>
+
+  <div class="navegacion">
+    <button id="anterior" onclick="retroceder()">Anterior</button>
+    <button id="siguiente" class="principal" onclick="avanzar()">Siguiente</button>
+  </div>
+</section>
+
+<section id="revision" class="tarjeta oculto">
+  <h2>Evaluación completada</h2>
+  <p>Has respondido las 40 preguntas.</p>
+  <p>Antes de enviar tus respuestas, puedes regresar y revisarlas.</p>
+  <p>Una vez registrado el diagnóstico, no podrás modificarlo.</p>
+
+  <p id="errorEnvio" class="error"></p>
+
+  <div class="navegacion">
+    <button id="revisar" onclick="volver()">Revisar</button>
+    <button id="enviar" class="principal" onclick="enviar()">
+      Enviar evaluación
+    </button>
+  </div>
+</section>
+
+<section id="resultados" class="tarjeta oculto">
+  <h2>Mi diagnóstico gerencial</h2>
+  <p id="nombreGerente"></p>
+
+  <div class="resultado">
+    <div>Resultado general</div>
+    <div id="total" class="puntaje"></div>
+    <h2 id="porcentaje"></h2>
+    <p id="clasificacion"></p>
+  </div>
+
+  <h3>Perfil de competencias</h3>
+  <div id="competencias"></div>
+
+  <h3>Fortalezas identificadas</h3>
+  <div id="fortalezas"></div>
+
+  <h3>Áreas de oportunidad</h3>
+  <div id="oportunidades"></div>
+
+  <hr>
+  <p>Tu diagnóstico ha sido registrado correctamente.</p>
+  <p>Este resultado será nuestro punto de partida para fortalecer tus competencias gerenciales durante los próximos meses.</p>
+  <strong>¡Gracias por tu participación!</strong>
+</section>
+
+</main>
+
+<footer>
+  Escuela de Liderazgo Gerencial 2027 · Distrito Mexicali 1
+</footer>
+
+<script>
+
+const URL_SERVICIO =
+"https://script.google.com/macros/s/AKfycbwJEPpLauq-yNZ9SDBbZxYcH162o0n78wIkTXVtQ0s-P4f_tmUTK42KWiH_yu5bwD3tYg/exec";
+
+const preguntas = [
+
+[
+"¿Cuál es el principio fundamental del liderazgo situacional?",
+"Mantener un mismo estilo de liderazgo para todos.",
+"Adaptar la dirección y el apoyo al nivel de desarrollo del colaborador para una tarea específica.",
+"Seleccionar un estilo de acuerdo con la personalidad del gerente.",
+"Modificar el liderazgo únicamente en función de los resultados comerciales."
+],
+
+[
+"Un asesor de reciente ingreso muestra entusiasmo, pero desconoce los procedimientos operativos. ¿Cómo debes dirigirlo?",
+"Permitirle descubrir los procedimientos por sí mismo.",
+"Evaluar su desempeño al finalizar la semana sin intervenir.",
+"Proporcionarle instrucciones específicas, demostrar los procedimientos y supervisar su ejecución.",
+"Permitirle elegir las actividades que desea realizar."
+],
+
+[
+"Una asesora experimentada muestra inseguridad al tomar decisiones. ¿Qué debes hacer?",
+"Escuchar sus inquietudes, reforzar su confianza e involucrarla en las decisiones.",
+"Supervisar permanentemente sus actividades.",
+"Delegarle todas las decisiones sin acompañamiento.",
+"Reducir sus responsabilidades."
+],
+
+[
+"Un subgerente domina los procesos, obtiene buenos resultados y mantiene un alto compromiso. ¿Cómo debes actuar?",
+"Mantener una supervisión constante.",
+"Solicitarle que consulte todas sus decisiones.",
+"Continuar proporcionándole instrucciones detalladas.",
+"Delegarle responsabilidades y autoridad dentro de límites definidos, con revisiones periódicas."
+],
+
+[
+"Después de explicar una actividad, ¿cómo puedes confirmar que el colaborador comprendió las instrucciones?",
+"Preguntarle si tiene dudas.",
+"Enviarle nuevamente las instrucciones por WhatsApp.",
+"Solicitarle que explique con sus propias palabras lo que realizará.",
+"Esperar a revisar el resultado final."
+],
+
+[
+"Un colaborador expresa inconformidad con la distribución de actividades. ¿Cuál es la respuesta más adecuada?",
+"Escuchar sus argumentos, realizar preguntas y explicar los criterios utilizados.",
+"Recordarle que la distribución es responsabilidad del gerente.",
+"Cambiar inmediatamente las actividades para evitar conflictos.",
+"Pedirle que presente su inconformidad por escrito antes de escucharlo."
+],
+
+[
+"Durante un momento de alta presión operativa, un asesor comete un error. ¿Cómo debes comunicarte?",
+"Corregirlo frente al equipo para evitar que otros repitan el error.",
+"Ignorar la situación hasta el siguiente día.",
+"Solicitarle al subgerente que resuelva el problema sin darle contexto.",
+"Mantener el control emocional, explicar la situación y comunicar claramente la acción requerida."
+],
+
+[
+"¿Cuál de las siguientes instrucciones es más efectiva?",
+"Necesitamos mejorar los indicadores.",
+"Al cierre de cada turno revisaremos las afiliaciones por asesor y las acciones para alcanzar el objetivo diario.",
+"Quiero que todos se comprometan más con los resultados.",
+"Tenemos que vender mejor durante esta semana."
+],
+
+[
+"¿Cuál es el propósito principal de la retroalimentación?",
+"Generar conciencia sobre el desempeño y facilitar su mejora.",
+"Documentar todos los errores del colaborador.",
+"Demostrar la autoridad del gerente.",
+"Comunicar exclusivamente los resultados negativos."
+],
+
+[
+"Un asesor presenta excelentes ventas, pero bajo cumplimiento en afiliaciones. ¿Cómo debes retroalimentarlo?",
+"Felicitarlo por sus ventas y esperar que mejore los demás indicadores.",
+"Compararlo con los asesores de mayor efectividad.",
+"Solicitarle que mejore sin profundizar en las causas.",
+"Reconocer sus fortalezas, presentar datos específicos y establecer acciones de mejora."
+],
+
+[
+"¿Cuál de los siguientes ejemplos representa mejor la metodología SBI: situación, comportamiento e impacto?",
+"Últimamente estás mostrando poco compromiso.",
+"Ayer, durante el cierre, omitiste el conteo de controlados, lo que generó una diferencia pendiente de aclarar.",
+"Necesito que seas más responsable con tus actividades.",
+"Tu desempeño debe mejorar porque el equipo necesita mejores resultados."
+],
+
+[
+"¿Qué debe suceder después de una conversación de retroalimentación correctiva?",
+"Esperar al cierre del mes para evaluar los resultados.",
+"Informar al resto del equipo sobre la conversación.",
+"Establecer acuerdos, fechas de revisión y seguimiento.",
+"Repetir diariamente la misma observación."
+],
+
+[
+"¿Cuál es la principal diferencia entre dar instrucciones y realizar coaching?",
+"El coaching solamente se aplica a colaboradores de alto desempeño.",
+"Dar instrucciones requiere mayor experiencia gerencial.",
+"El coaching consiste en explicar detalladamente cómo realizar una actividad.",
+"El coaching facilita que el colaborador analice, descubra alternativas y desarrolle sus propias soluciones."
+],
+
+[
+"Un subgerente presenta dificultades para organizar las actividades de su turno. ¿Qué intervención favorece su desarrollo?",
+"Elaborar diariamente su distribución de actividades.",
+"Revisar con él sus prioridades, hacer preguntas y acompañarlo en la construcción de una solución.",
+"Asignar la organización del turno a otro colaborador.",
+"Entregarle un formato y evaluar únicamente el resultado."
+],
+
+[
+"¿Cuál de estas preguntas favorece más una conversación de coaching?",
+"¿Por qué siempre tienes el mismo problema?",
+"¿No crees que deberías hacer lo que te indiqué?",
+"¿Qué alternativas identificas y cuál consideras que tendría mayor impacto?",
+"¿Entendiste que debes mejorar?"
+],
+
+[
+"Identificas a una asesora con potencial para convertirse en subgerente. ¿Qué acción favorece su desarrollo?",
+"Asignarle responsabilidades progresivas, acompañarla y evaluar su aprendizaje.",
+"Esperar a que exista una vacante para comenzar su preparación.",
+"Asignarle todas las funciones de un subgerente inmediatamente.",
+"Concentrarse exclusivamente en mejorar sus ventas."
+],
+
+[
+"¿Qué elementos debe incluir una delegación efectiva?",
+"Una actividad y una fecha de entrega.",
+"La asignación de una responsabilidad y supervisión permanente.",
+"Un resultado esperado, autoridad, recursos, plazo y seguimiento.",
+"Instrucciones detalladas sin margen de decisión."
+],
+
+[
+"Delegas al subgerente la organización de los inventarios rotativos. ¿Qué responsabilidad conservas como gerente?",
+"Realizar personalmente todos los conteos.",
+"Autorizar cada movimiento operativo.",
+"Ninguna, porque la actividad fue delegada.",
+"Verificar el cumplimiento, proporcionar apoyo y responder por el resultado final."
+],
+
+[
+"¿Cuál es el mejor criterio para seleccionar a un colaborador al delegar una actividad?",
+"Considerar su competencia, capacidad, disponibilidad y oportunidad de desarrollo.",
+"Elegir siempre al colaborador de mayor confianza.",
+"Asignarla a quien tenga menor carga de trabajo, independientemente de su experiencia.",
+"Seleccionar al colaborador con mayores ventas."
+],
+
+[
+"Un colaborador realiza una actividad delegada utilizando un método diferente al tuyo, pero cumple correctamente el objetivo y los procedimientos. ¿Qué debes hacer?",
+"Solicitarle que repita la actividad utilizando tu método.",
+"Reconocer el resultado y permitirle conservar su autonomía.",
+"Retirar la responsabilidad para evitar futuras diferencias.",
+"Incrementar la supervisión sobre todas sus actividades."
+],
+
+[
+"¿Qué significa empoderar a un colaborador?",
+"Permitirle tomar decisiones sin restricciones.",
+"Proporcionarle confianza, herramientas y autoridad dentro de límites definidos.",
+"Transferirle las responsabilidades del gerente.",
+"Disminuir el seguimiento de sus actividades."
+],
+
+[
+"Un asesor solicita autorización para resolver una situación que se encuentra dentro de sus facultades. ¿Qué debes hacer?",
+"Orientarlo para que analice la situación y tome una decisión dentro de las políticas establecidas.",
+"Resolver personalmente la situación para ahorrar tiempo.",
+"Indicarle que siempre debe consultar antes de actuar.",
+"Transferir la decisión al subgerente."
+],
+
+[
+"Un subgerente toma una decisión razonable dentro de sus facultades, pero el resultado no es el esperado. ¿Cómo debes actuar?",
+"Retirarle temporalmente su autoridad.",
+"Informarle que todas las decisiones futuras deberán ser autorizadas.",
+"Evitar hablar del tema para no afectar su confianza.",
+"Analizar juntos la decisión, identificar aprendizajes y reforzar los criterios de actuación."
+],
+
+[
+"¿Cuál es una señal de que existe empoderamiento efectivo en una farmacia?",
+"El gerente participa en todas las decisiones.",
+"Los colaboradores realizan actividades sin consultar procedimientos.",
+"El equipo resuelve situaciones dentro de sus facultades y escala oportunamente las excepciones.",
+"El gerente recibe menos reportes sobre la operación."
+],
+
+[
+"Detectas una diferencia importante en un inventario rotativo. ¿Cuál debe ser tu primera acción?",
+"Verificar existencias, movimientos y posibles causas antes de determinar una acción.",
+"Ajustar inmediatamente el inventario.",
+"Responsabilizar al colaborador que realizó el conteo anterior.",
+"Esperar al inventario general para aclarar la diferencia."
+],
+
+[
+"Dos colaboradores presentan versiones diferentes sobre un conflicto. ¿Cómo debes proceder?",
+"Dar mayor credibilidad al colaborador de mayor antigüedad.",
+"Tomar una decisión con base en antecedentes de desempeño.",
+"Escuchar ambas versiones, verificar los hechos y determinar una acción objetiva.",
+"Solicitarles que resuelvan el conflicto sin intervención."
+],
+
+[
+"Una farmacia incrementa sus ventas, pero disminuye su rentabilidad. ¿Qué debes hacer antes de definir una estrategia?",
+"Incrementar los objetivos de venta.",
+"Analizar la mezcla comercial, márgenes, descuentos y factores que afectan la rentabilidad.",
+"Reducir todas las promociones.",
+"Concentrarte en incrementar el número de clientes."
+],
+
+[
+"¿Qué caracteriza una decisión gerencial basada en un buen criterio?",
+"La rapidez con la que se toma.",
+"La experiencia del gerente como único fundamento.",
+"La aceptación de la decisión por todo el equipo.",
+"El análisis de información, riesgos, alternativas, políticas y consecuencias."
+],
+
+[
+"Una farmacia presenta bajo cumplimiento en varios indicadores. ¿Cómo debes iniciar la construcción de una estrategia?",
+"Establecer acciones para todos los indicadores simultáneamente.",
+"Incrementar la exigencia de resultados al equipo.",
+"Replicar exactamente la estrategia de la farmacia líder.",
+"Analizar las causas, identificar prioridades y seleccionar las oportunidades de mayor impacto."
+],
+
+[
+"¿Cuál es la diferencia entre una estrategia y una acción?",
+"La estrategia siempre es de largo plazo y la acción siempre es diaria.",
+"La estrategia define el enfoque para alcanzar un objetivo; la acción concreta cómo llevarlo a la práctica.",
+"La estrategia corresponde al gerente y la acción exclusivamente a los asesores.",
+"No existe diferencia entre ambos conceptos."
+],
+
+[
+"Una farmacia pierde ventas recurrentemente por falta de productos de alta demanda. ¿Qué enfoque es más estratégico?",
+"Analizar la demanda, cobertura, venta perdida y causas de desabasto para priorizar la disponibilidad.",
+"Solicitar mayor inventario de todos los productos.",
+"Incrementar las metas de venta de productos disponibles.",
+"Esperar a que la reposición automática resuelva el problema."
+],
+
+[
+"¿Cuál de las siguientes decisiones refleja pensamiento estratégico?",
+"Dedicar el mismo tiempo a todos los problemas.",
+"Atender exclusivamente las situaciones urgentes.",
+"Priorizar las iniciativas con mayor impacto y asignar recursos de acuerdo con su importancia.",
+"Mantener las mismas acciones mientras exista crecimiento en ventas."
+],
+
+[
+"¿Qué convierte una estrategia en un plan ejecutable?",
+"Comunicar el objetivo general al equipo.",
+"Definir acciones, responsables, plazos, indicadores y mecanismos de seguimiento.",
+"Elaborar una presentación detallada.",
+"Incrementar la frecuencia de las reuniones."
+],
+
+[
+"Una estrategia comercial no está generando los resultados esperados después de una semana. ¿Qué debes hacer?",
+"Sustituir inmediatamente toda la estrategia.",
+"Mantenerla sin modificaciones hasta el cierre del mes.",
+"Incrementar los objetivos para generar mayor compromiso.",
+"Revisar el cumplimiento de las acciones, analizar las desviaciones y realizar los ajustes necesarios."
+],
+
+[
+"¿Cuál es la mejor evidencia de ejecución de una estrategia?",
+"La cantidad de reuniones realizadas.",
+"El número de mensajes enviados al equipo.",
+"El cumplimiento verificable de las acciones y su impacto en los indicadores.",
+"La cantidad de actividades incluidas en el plan."
+],
+
+[
+"Un gerente establece acciones comerciales, pero no realiza seguimiento durante la semana. ¿Cuál es su principal área de oportunidad?",
+"La disciplina de ejecución y el control de avances.",
+"La capacidad para establecer objetivos.",
+"El conocimiento de los indicadores.",
+"La capacidad para delegar actividades."
+],
+
+[
+"¿Qué significa accountability dentro de la gestión gerencial?",
+"Asumir compromisos, responder por los resultados y actuar sobre las desviaciones.",
+"Informar quién es responsable de cada incumplimiento.",
+"Presentar resultados únicamente cuando sean favorables.",
+"Supervisar permanentemente todas las actividades."
+],
+
+[
+"Tu farmacia incumple un objetivo comercial. ¿Cuál es la respuesta que demuestra mayor responsabilidad gerencial?",
+"Explicar que el equipo no mostró suficiente compromiso.",
+"Justificar el resultado mediante factores externos.",
+"Reconocer el resultado, analizar las causas y establecer compromisos concretos de recuperación.",
+"Esperar los resultados del siguiente periodo."
+],
+
+[
+"Un colaborador incumple repetidamente los acuerdos establecidos. ¿Qué debes hacer?",
+"Asignar sus actividades a otro colaborador.",
+"Revisar los acuerdos, identificar las causas, establecer compromisos verificables y aplicar las medidas correspondientes.",
+"Repetir las instrucciones sin modificar el seguimiento.",
+"Esperar a su evaluación anual de desempeño."
+],
+
+[
+"Durante una Revisión de Resultados, ¿qué intervención demuestra mayor accountability?",
+"Presentar únicamente los indicadores favorables.",
+"Explicar las dificultades que impidieron alcanzar los objetivos.",
+"Comprometerse a mejorar sin establecer acciones específicas.",
+"Presentar resultados, reconocer desviaciones, explicar causas y comprometer acciones medibles con fechas de seguimiento."
+]
+
+];
+
+const letras = ["A", "B", "C", "D"];
+
+let respuestas = Array(40).fill(null);
+let orden = [];
+let posicion = 0;
+let codigoAcceso = "";
+let enviando = false;
+
+function mezclar(lista) {
+  const copia = [...lista];
+
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+
+  return copia;
+}
+
+function elemento(id) {
+  return document.getElementById(id);
+}
+
+function mostrarSeccion(id) {
+  ["inicio", "evaluacion", "revision", "resultados"]
+    .forEach(nombre => {
+      elemento(nombre).classList.toggle(
+        "oculto", nombre !== id
+      );
+    });
+
+  window.scrollTo(0, 0);
+}
+
+function comenzar() {
+
+  codigoAcceso = elemento("codigo")
+    .value.trim().toUpperCase();
+
+  if (!codigoAcceso) {
+    elemento("errorInicio").textContent =
+      "Ingresa tu código de acceso.";
+    return;
+  }
+
+  elemento("errorInicio").textContent = "";
+
+  respuestas = Array(40).fill(null);
+
+  orden = mezclar(
+    preguntas.map((pregunta, indice) => ({
+      indice: indice,
+      opciones: mezclar([0, 1, 2, 3])
+    }))
+  );
+
+  posicion = 0;
+
+  mostrarSeccion("evaluacion");
+  mostrarPregunta();
+}
+
+function mostrarPregunta() {
+
+  const actual = orden[posicion];
+  const pregunta = preguntas[actual.indice];
+
+  elemento("contador").textContent =
+    "Pregunta " + (posicion + 1) + " de 40";
+
+  const contestadas = respuestas.filter(
+    r => r !== null
+  ).length;
+
+  elemento("avance").textContent =
+    contestadas + "/40 respondidas";
+
+  elemento("progreso").style.width =
+    (contestadas / 40 * 100) + "%";
+
+  elemento("pregunta").textContent = pregunta[0];
+
+  const contenedor = elemento("opciones");
+  contenedor.replaceChildren();
+
+  actual.opciones.forEach((original, visible) => {
+
+    const boton = document.createElement("button");
+
+    boton.className = "opcion";
+
+    if (respuestas[actual.indice] === letras[original]) {
+      boton.classList.add("seleccionada");
+    }
+
+    boton.textContent =
+      letras[visible] + ") " + pregunta[original + 1];
+
+    boton.onclick = function() {
+      respuestas[actual.indice] = letras[original];
+      mostrarPregunta();
+    };
+
+    contenedor.appendChild(boton);
+  });
+
+  elemento("anterior").disabled = posicion === 0;
+
+  elemento("siguiente").disabled =
+    respuestas[actual.indice] === null;
+
+  elemento("siguiente").textContent =
+    posicion === 39 ? "Finalizar" : "Siguiente";
+}
+
+function avanzar() {
+
+  if (respuestas[orden[posicion].indice] === null) {
+    return;
+  }
+
+  if (posicion < 39) {
+    posicion++;
+    mostrarPregunta();
+    window.scrollTo(0, 0);
+  } else {
+
+    if (respuestas.includes(null)) {
+      posicion = orden.findIndex(
+        item => respuestas[item.indice] === null
+      );
+      mostrarPregunta();
+      return;
+    }
+
+    mostrarSeccion("revision");
+  }
+}
+
+function retroceder() {
+  if (posicion > 0) {
+    posicion--;
+    mostrarPregunta();
+    window.scrollTo(0, 0);
+  }
+}
+
+function volver() {
+  mostrarSeccion("evaluacion");
+  mostrarPregunta();
+}
+
+async function enviar() {
+
+  if (enviando || respuestas.includes(null)) return;
+
+  enviando = true;
+
+  const boton = elemento("enviar");
+
+  boton.disabled = true;
+  elemento("revisar").disabled = true;
+  boton.textContent = "Registrando...";
+  elemento("errorEnvio").textContent = "";
+
+  try {
+
+    const respuesta = await fetch(URL_SERVICIO, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        tipo: "DIAGNOSTICO_INICIAL",
+        codigo: codigoAcceso,
+        respuestas: respuestas
+      })
+    });
+
+    if (!respuesta.ok) {
+      throw new Error("Error de conexión.");
+    }
+
+    const datos = await respuesta.json();
+
+    if (!datos.ok) {
+      elemento("errorEnvio").textContent =
+        datos.mensaje || "No fue posible registrar el diagnóstico.";
+      return;
+    }
+
+    mostrarResultados(datos);
+
+  } catch (error) {
+
+    elemento("errorEnvio").textContent =
+      "No fue posible confirmar el registro. Consulta al administrador antes de volver a enviar.";
+
+  } finally {
+
+    enviando = false;
+    boton.disabled = false;
+    elemento("revisar").disabled = false;
+    boton.textContent = "Enviar evaluación";
+
+  }
+}
+
+function mostrarResultados(datos) {
+
+  elemento("nombreGerente").textContent =
+    datos.nombre;
+
+  elemento("total").textContent =
+    datos.total + "/40";
+
+  elemento("porcentaje").textContent =
+    Number(datos.porcentaje).toFixed(1) + "%";
+
+  elemento("clasificacion").textContent =
+    datos.clasificacion;
+
+  const contenedor = elemento("competencias");
+  contenedor.replaceChildren();
+
+  datos.competencias.forEach((nombre, indice) => {
+
+    const puntos = datos.puntajes[indice];
+
+    const bloque = document.createElement("div");
+    bloque.className = "competencia";
+
+    const linea = document.createElement("div");
+    linea.className = "linea";
+
+    const titulo = document.createElement("strong");
+    titulo.textContent = nombre;
+
+    const valor = document.createElement("strong");
+    valor.textContent = puntos + "/4";
+
+    linea.append(titulo, valor);
+
+    const barra = document.createElement("div");
+    barra.className = "barra";
+
+    const relleno = document.createElement("div");
+    relleno.className = "relleno";
+    relleno.style.width = (puntos * 25) + "%";
+
+    relleno.style.background =
+      puntos >= 3 ? "#16a34a" :
+      puntos === 2 ? "#eab308" : "#dc2626";
+
+    barra.appendChild(relleno);
+    bloque.append(linea, barra);
+    contenedor.appendChild(bloque);
+  });
+
+  crearLista("fortalezas", datos.fortalezas);
+  crearLista("oportunidades", datos.oportunidades);
+
+  codigoAcceso = "";
+  elemento("codigo").value = "";
+
+  mostrarSeccion("resultados");
+}
+
+function crearLista(id, datos) {
+
+  const contenedor = elemento(id);
+  contenedor.replaceChildren();
+
+  if (!datos || datos.length === 0) {
+    contenedor.textContent = "Sin identificar.";
+    return;
+  }
+
+  const lista = document.createElement("ul");
+
+  datos.forEach(texto => {
+    const item = document.createElement("li");
+    item.textContent = texto;
+    lista.appendChild(item);
+  });
+
+  contenedor.appendChild(lista);
+}
+
+</script>
+</body>
+</html>
