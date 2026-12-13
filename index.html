@@ -1,0 +1,467 @@
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desarrollo Gerencial | Comunicación Efectiva</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#eef2f7;
+  color:#183153;
+}
+header{
+  background:#102b50;
+  color:white;
+  padding:28px 20px;
+  text-align:center;
+  border-bottom:6px solid #f4c542;
+}
+header small{
+  color:#f4c542;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+h1{font-size:28px;margin:16px 0 8px}
+h2{font-size:23px}
+main{
+  max-width:850px;
+  margin:24px auto;
+  padding:16px;
+}
+.panel{
+  background:white;
+  padding:24px;
+  border-radius:16px;
+  box-shadow:0 5px 20px #102b5012;
+  margin-bottom:20px;
+}
+.progress{
+  height:12px;
+  background:#e4e9f0;
+  border-radius:10px;
+  overflow:hidden;
+}
+#progressBar{
+  height:100%;
+  background:#f4c542;
+  width:0%;
+  transition:width .3s;
+}
+.status{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+  font-size:14px;
+}
+.tag{
+  color:#526984;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.question{
+  padding:18px 0;
+  border-bottom:1px solid #e4e9f0;
+}
+.question p{
+  font-weight:bold;
+  line-height:1.5;
+}
+.options{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.option{
+  position:relative;
+  cursor:pointer;
+}
+.option input{
+  position:absolute;
+  opacity:0;
+}
+.option span{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  min-height:78px;
+  padding:10px 5px;
+  border:2px solid #dce3ed;
+  border-radius:10px;
+  text-align:center;
+  font-size:12px;
+  transition:.2s;
+}
+.option strong{
+  font-size:23px;
+  margin-bottom:5px;
+}
+.option input:checked+span{
+  background:#102b50;
+  border-color:#102b50;
+  color:white;
+}
+.option input:focus-visible+span{
+  outline:3px solid #d5a000;
+}
+.navigation{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:24px;
+}
+button{
+  border:0;
+  border-radius:9px;
+  padding:14px 20px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  background:#102b50;
+  color:white;
+}
+button.secondary{
+  background:#e8edf4;
+  color:#102b50;
+}
+button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+.score{
+  text-align:center;
+  padding:25px;
+  background:#102b50;
+  color:white;
+  border-radius:14px;
+}
+.score strong{
+  display:block;
+  font-size:58px;
+  color:#f4c542;
+}
+.metric{margin:22px 0}
+.metric-label{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:14px;
+  font-weight:bold;
+}
+.track{
+  background:#e4e9f0;
+  border-radius:8px;
+  height:15px;
+  margin-top:8px;
+  overflow:hidden;
+}
+.fill{height:100%;border-radius:8px}
+.recommendation{
+  background:#f7f8fa;
+  border-left:4px solid #f4c542;
+  padding:16px;
+  margin:12px 0;
+  line-height:1.6;
+}
+.legend{
+  font-size:13px;
+  line-height:1.8;
+}
+footer{
+  text-align:center;
+  color:#63758c;
+  padding:20px;
+  font-size:12px;
+}
+@media(max-width:550px){
+  main{padding:10px;margin:12px auto}
+  .panel{padding:16px}
+  h1{font-size:23px}
+  h2{font-size:20px}
+  .options{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  button,footer{display:none}
+  body{background:white}
+  .panel{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <small>DESARROLLO GERENCIAL | CURSO 02</small>
+  <h1>Mi perfil de comunicación efectiva</h1>
+  <div>Autoevaluación de competencias gerenciales</div>
+</header>
+
+<main>
+<section class="panel" id="intro">
+  <h2>Conoce tu estilo de comunicación</h2>
+  <p>Evalúa la frecuencia con la que aplicas las siguientes prácticas en tu gestión diaria.</p>
+  <p>Responde con sinceridad. No existen respuestas correctas o incorrectas.</p>
+  <div class="legend">
+    <b>1.</b> Nunca<br>
+    <b>2.</b> Pocas veces<br>
+    <b>3.</b> Frecuentemente<br>
+    <b>4.</b> Siempre
+  </div>
+  <p><b>15 afirmaciones | 5 competencias | 5 minutos aproximadamente</b></p>
+  <p>Tus respuestas no se envían ni se almacenan en un servidor.</p>
+  <button onclick="start()">Comenzar evaluación</button>
+</section>
+
+<section id="test" hidden>
+  <div class="panel">
+    <div class="status">
+      <span id="answered"></span>
+      <b id="percentage"></b>
+    </div>
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+  </div>
+  <div class="panel" id="questions"></div>
+</section>
+
+<section id="results" class="panel" hidden></section>
+</main>
+
+<footer>
+  Programa de Desarrollo Gerencial | Comunicación Efectiva
+</footer>
+
+<script>
+const groups=[
+{
+name:"Escucha activa",
+questions:[
+"Escucho a mis colaboradores sin interrumpirlos cuando me expresan una inquietud.",
+"Realizo preguntas para comprender mejor lo que mis colaboradores quieren comunicarme.",
+"Considero las opiniones de mi equipo, incluso cuando son diferentes a las mías."
+],
+advice:"Dedica tiempo a escuchar sin interrumpir. Realiza preguntas abiertas y confirma que comprendiste el mensaje antes de responder."
+},
+{
+name:"Claridad en la comunicación",
+questions:[
+"Comunico instrucciones de manera clara, específica y fácil de comprender.",
+"Explico a mis colaboradores el propósito de las actividades que les asigno.",
+"Verifico que mis colaboradores hayan comprendido correctamente mis instrucciones."
+],
+advice:"Al asignar una actividad, explica qué se debe hacer, cómo, cuándo y por qué. Solicita al colaborador que confirme lo entendido."
+},
+{
+name:"Comunicación asertiva y control emocional",
+questions:[
+"Mantengo un tono de voz respetuoso, incluso en situaciones de presión.",
+"Expreso mi inconformidad sin agredir, descalificar o exhibir a mis colaboradores.",
+"Controlo mis emociones antes de abordar una situación difícil con algún integrante del equipo."
+],
+advice:"Antes de abordar una situación bajo presión, regula tus emociones. Comunica los hechos con firmeza, respeto y sin juicios personales."
+},
+{
+name:"Retroalimentación efectiva",
+questions:[
+"Reconozco oportunamente las buenas acciones y los resultados de mis colaboradores.",
+"Cuando corrijo a un colaborador, utilizo hechos concretos y evito emitir juicios personales.",
+"Dedico tiempo a conversar con mis colaboradores sobre su crecimiento y desarrollo profesional."
+],
+advice:"Equilibra tus conversaciones entre reconocer, corregir y desarrollar. Utiliza el modelo SBI: situación, comportamiento e impacto."
+},
+{
+name:"Conversaciones difíciles y seguimiento",
+questions:[
+"Abordo oportunamente las conversaciones difíciles, en lugar de evitarlas o postergarlas.",
+"Establezco acuerdos claros con mis colaboradores al finalizar una conversación de retroalimentación.",
+"Doy seguimiento a los compromisos establecidos durante mis conversaciones con el equipo."
+],
+advice:"Aborda las situaciones oportunamente. Define acuerdos específicos, responsables, fechas de cumplimiento y seguimiento."
+}
+];
+
+const labels=["Nunca","Pocas veces","Frecuentemente","Siempre"];
+let answers=Array(15).fill(0);
+let page=0;
+let report="";
+
+function start(){
+  document.getElementById("intro").hidden=true;
+  document.getElementById("test").hidden=false;
+  render();
+}
+
+function update(){
+  const count=answers.filter(v=>v>0).length;
+  const percent=Math.round(count/15*100);
+  document.getElementById("answered").textContent=count+" de 15 afirmaciones";
+  document.getElementById("percentage").textContent=percent+"%";
+  document.getElementById("progressBar").style.width=percent+"%";
+  document.getElementById("next").disabled=
+    !answers.slice(page*3,page*3+3).every(v=>v>0);
+}
+
+function render(){
+  const group=groups[page];
+  let html=`<div class="tag">COMPETENCIA ${page+1} DE 5</div>
+  <h2>${group.name}</h2>`;
+
+  group.questions.forEach((q,i)=>{
+    const index=page*3+i;
+    html+=`<div class="question" role="group" aria-labelledby="q${index}">
+    <p id="q${index}">${index+1}. ${q}</p>
+    <div class="options">`;
+
+    labels.forEach((label,j)=>{
+      const value=j+1;
+      html+=`<label class="option">
+      <input type="radio" name="answer${index}"
+      value="${value}"
+      ${answers[index]===value?"checked":""}
+      onchange="selectAnswer(${index},${value})">
+      <span><strong>${value}</strong>${label}</span>
+      </label>`;
+    });
+
+    html+="</div></div>";
+  });
+
+  html+=`<div class="navigation">
+  <button class="secondary" onclick="previous()" ${page===0?"disabled":""}>Anterior</button>
+  <button id="next" onclick="nextPage()">
+  ${page===4?"Ver mi resultado":"Siguiente"}
+  </button></div>`;
+
+  document.getElementById("questions").innerHTML=html;
+  update();
+  window.scrollTo(0,0);
+}
+
+function selectAnswer(index,value){
+  answers[index]=value;
+  update();
+}
+
+function previous(){
+  if(page>0){page--;render();}
+}
+
+function nextPage(){
+  if(!answers.slice(page*3,page*3+3).every(v=>v>0))return;
+  if(page<4){page++;render();}
+  else{showResults();}
+}
+
+function showResults(){
+  if(answers.some(v=>v===0))return;
+
+  const scores=groups.map((g,i)=>
+    answers.slice(i*3,i*3+3).reduce((a,b)=>a+b,0)
+  );
+  const total=scores.reduce((a,b)=>a+b,0);
+
+  let level="";
+  if(total>=51)level="Comunicación consolidada";
+  else if(total>=41)level="Comunicación favorable";
+  else if(total>=31)level="Comunicación en desarrollo";
+  else level="Áreas prioritarias de mejora";
+
+  let html=`<div class="score">
+  RESULTADO INDIVIDUAL
+  <strong>${total}/60</strong>
+  <h2>${level}</h2>
+  <div>${Math.round(total/60*100)}% del puntaje máximo</div>
+  </div>
+  <h2>Resultados por competencia</h2>`;
+
+  report="MI PERFIL DE COMUNICACIÓN EFECTIVA\n";
+  report+="Resultado: "+total+"/60\n"+level+"\n\n";
+
+  groups.forEach((g,i)=>{
+    const score=scores[i];
+    const color=score>=10?"#16834a":score>=8?"#d5a000":"#d64545";
+
+    html+=`<div class="metric">
+    <div class="metric-label">
+    <span>${g.name}</span><span>${score}/12</span>
+    </div>
+    <div class="track">
+    <div class="fill" style="width:${score/12*100}%;background:${color}"></div>
+    </div></div>`;
+
+    report+=g.name+": "+score+"/12\n";
+  });
+
+  html+=`<p class="legend">
+  🟢 Fortaleza: 10–12 puntos<br>
+  🟡 En desarrollo: 8–9 puntos<br>
+  🔴 Prioridad de mejora: 3–7 puntos
+  </p>`;
+
+  const min=Math.min(...scores);
+
+  html+="<h2>"+(min===12?"Mantén tus fortalezas":"Áreas a fortalecer")+"</h2>";
+
+  groups.forEach((g,i)=>{
+    if(scores[i]===min){
+      html+=`<div class="recommendation">
+      <b>${g.name}</b><br>${g.advice}
+      </div>`;
+      report+="\n"+g.name+": "+g.advice;
+    }
+  });
+
+  html+=`<h2>Mi compromiso para los próximos 15 días</h2>
+  <p>Selecciona una acción concreta que puedas implementar con tu equipo y establece cómo medirás tu avance.</p>
+
+  <div class="recommendation">
+  <b>Interpretación del resultado general</b><br>
+  51–60: Comunicación consolidada<br>
+  41–50: Comunicación favorable<br>
+  31–40: Comunicación en desarrollo<br>
+  15–30: Áreas prioritarias de mejora
+  </div>
+
+  <p class="legend">Esta autoevaluación tiene fines didácticos y de desarrollo personal. No es una prueba psicométrica validada.</p>
+
+  <div class="navigation">
+  <button onclick="copyResult()">Copiar resultados</button>
+  <button class="secondary" onclick="window.print()">Imprimir / PDF</button>
+  </div>
+  <div class="navigation">
+  <button class="secondary" onclick="resetTest()">Reiniciar evaluación</button>
+  </div>
+  <p id="copyStatus" role="status"></p>`;
+
+  document.getElementById("test").hidden=true;
+  document.getElementById("results").hidden=false;
+  document.getElementById("results").innerHTML=html;
+  window.scrollTo(0,0);
+}
+
+async function copyResult(){
+  try{
+    await navigator.clipboard.writeText(report);
+    document.getElementById("copyStatus").textContent="Resultados copiados correctamente.";
+  }catch(error){
+    document.getElementById("copyStatus").textContent="No se pudo copiar. Utiliza la opción Imprimir / PDF.";
+  }
+}
+
+function resetTest(){
+  answers=Array(15).fill(0);
+  page=0;
+  report="";
+  document.getElementById("results").hidden=true;
+  document.getElementById("intro").hidden=false;
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
