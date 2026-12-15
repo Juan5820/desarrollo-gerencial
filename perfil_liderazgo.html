@@ -1,1 +1,575 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi perfil de liderazgo | Escuela de Liderazgo Gerencial 2027</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#eef2f6;
+  color:#142c45;
+}
+header{
+  background:#102b46;
+  color:white;
+  padding:30px 15px;
+  text-align:center;
+}
+header h1{
+  font-size:24px;
+  margin:0 0 10px;
+}
+header p{
+  color:#edc76b;
+  font-weight:bold;
+  margin:0;
+}
+.container{
+  max-width:850px;
+  margin:25px auto;
+  padding:0 15px;
+}
+.card{
+  background:white;
+  border-radius:14px;
+  padding:25px;
+  margin-bottom:20px;
+  box-shadow:0 4px 15px #00000012;
+}
+h2,h3{color:#102b46}
+p{line-height:1.6}
+input[type=text]{
+  width:100%;
+  padding:15px;
+  border:1px solid #b9c5d1;
+  border-radius:8px;
+  font-size:16px;
+}
+button{
+  background:#102b46;
+  color:white;
+  padding:15px 25px;
+  border:0;
+  border-radius:8px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  width:100%;
+  margin-top:15px;
+}
+button:hover{background:#214c73}
+button:disabled{opacity:.5;cursor:default}
+.hidden{display:none}
+.progress{
+  background:#e5eaf0;
+  border-radius:20px;
+  height:12px;
+  overflow:hidden;
+}
+#progressBar{
+  background:#dcb44f;
+  width:0%;
+  height:100%;
+  transition:width .3s;
+}
+.progressText{
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.question{
+  padding:20px 0;
+  border-bottom:1px solid #e3e8ee;
+}
+.question p{
+  font-weight:bold;
+  margin-top:0;
+}
+.options{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.options label{
+  background:#f1f5f9;
+  border:1px solid #dce3eb;
+  border-radius:8px;
+  padding:12px 5px;
+  text-align:center;
+  cursor:pointer;
+  font-size:13px;
+}
+.options label:has(input:checked){
+  background:#102b46;
+  color:white;
+  border-color:#102b46;
+}
+.options input{
+  display:block;
+  margin:0 auto 8px;
+  accent-color:#dcb44f;
+}
+.message{
+  color:#b42318;
+  font-weight:bold;
+  margin-top:15px;
+}
+.resultMain{
+  background:#102b46;
+  color:white;
+  padding:25px;
+  border-radius:10px;
+  text-align:center;
+}
+.resultMain h2{color:#edc76b}
+.barTrack{
+  background:#e5eaf0;
+  height:28px;
+  border-radius:6px;
+  overflow:hidden;
+  margin:8px 0 20px;
+}
+.barFill{
+  height:100%;
+  border-radius:6px;
+}
+.barLabel{
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
+  gap:10px;
+}
+.resultBox{
+  background:#f4f7fa;
+  border-left:5px solid #dcb44f;
+  padding:15px;
+  margin-top:15px;
+  border-radius:5px;
+}
+footer{
+  text-align:center;
+  color:#65758b;
+  padding:20px;
+  font-size:12px;
+}
+@media(max-width:600px){
+  header h1{font-size:20px}
+  .card{padding:18px}
+  .options{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  button,footer{display:none}
+  body{background:white}
+  .card{box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ESCUELA DE LIDERAZGO GERENCIAL 2027</h1>
+  <p>DISTRITO MEXICALI 1</p>
+</header>
+
+<div class="container">
+
+<section id="inicio" class="card">
+
+  <h2>Mi perfil de liderazgo</h2>
+  <p><strong>Curso: Liderazgo situacional</strong></p>
+
+  <p>
+    Identifica tu estilo de liderazgo predominante
+    y reconoce cómo diriges, entrenas, apoyas
+    y delegas responsabilidades a tu equipo.
+  </p>
+
+  <p>
+    Esta autoevaluación contiene 12 afirmaciones.
+    No existen respuestas correctas o incorrectas.
+    Responde de acuerdo con tu comportamiento
+    habitual como gerente.
+  </p>
+
+  <p><strong>Ingresa tu código individual de acceso:</strong></p>
+
+  <input type="text" id="codigo"
+    placeholder="Código de acceso"
+    autocomplete="off">
+
+  <button onclick="iniciar()">
+    Iniciar autoevaluación
+  </button>
+
+  <div id="mensajeInicio" class="message"></div>
+
+</section>
+
+<section id="evaluacion" class="hidden">
+
+  <div class="card">
+    <h2>Mi perfil de liderazgo</h2>
+
+    <p>
+      ¿Con qué frecuencia realizas las siguientes
+      acciones como gerente?
+    </p>
+
+    <div class="progressText">
+      <span id="contador">0 de 12 respondidas</span>
+      <span id="porcentaje">0%</span>
+    </div>
+
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <div id="preguntas"></div>
+
+    <button id="btnEnviar"
+      onclick="enviarResultados()" disabled>
+      Finalizar y conocer mi perfil
+    </button>
+
+    <div id="mensajeEnvio" class="message"></div>
+
+  </div>
+
+</section>
+
+<section id="resultados" class="hidden">
+
+  <div class="card">
+
+    <h2>RESULTADO INDIVIDUAL</h2>
+    <p id="nombreGerente"></p>
+
+    <div class="resultMain">
+      <p>Tu estilo de liderazgo predominante</p>
+      <h2 id="predominante"></h2>
+    </div>
+
+    <h3>Distribución de tus estilos de liderazgo</h3>
+
+    <div id="grafica"></div>
+
+    <div class="resultBox">
+      <strong>Estilo secundario</strong>
+      <p id="secundario"></p>
+    </div>
+
+    <div class="resultBox">
+      <strong>Estilo menos utilizado</strong>
+      <p id="menosUtilizado"></p>
+    </div>
+
+    <div class="resultBox">
+      <strong>Interpretación de tu perfil</strong>
+      <p id="interpretacion"></p>
+    </div>
+
+    <div class="resultBox">
+      <strong>Recomendación de desarrollo</strong>
+      <p id="recomendacion"></p>
+    </div>
+
+    <div class="resultBox">
+      <strong>Reflexión final</strong>
+      <p>
+        Un líder efectivo no utiliza un solo estilo.
+        Adapta su liderazgo al nivel de competencia,
+        compromiso y autonomía de cada colaborador.
+      </p>
+    </div>
+
+    <p style="color:#27834a;font-weight:bold">
+      Tu resultado se ha registrado correctamente.
+    </p>
+
+    <button onclick="window.print()">
+      Imprimir o guardar mi resultado en PDF
+    </button>
+
+  </div>
+
+</section>
+
+</div>
+
+<footer>
+  Escuela de Liderazgo Gerencial 2027 |
+  Distrito Mexicali 1
+</footer>
+
+<script>
+
+const endpoint =
+"https://script.google.com/macros/s/AKfycbwJEPpLauq-yNZ9SDBbZxYcH162o0n78wIkTXVtQ0s-P4f_tmUTK42KWiH_yu5bwD3tYg/exec";
+
+const preguntas = [
+
+"Establezco instrucciones detalladas para realizar las actividades.",
+
+"Dedico tiempo a practicar procedimientos con mis colaboradores.",
+
+"Escucho las propuestas de mi equipo antes de tomar decisiones.",
+
+"Permito que mis colaboradores decidan cómo alcanzar sus objetivos.",
+
+"Superviso frecuentemente la ejecución de las actividades.",
+
+"Explico los motivos de mis instrucciones y resuelvo dudas.",
+
+"Utilizo preguntas para que mis colaboradores encuentren soluciones.",
+
+"Asigno responsabilidades sin intervenir constantemente.",
+
+"Establezco pasos, tiempos y prioridades de ejecución.",
+
+"Trabajo directamente con quienes presentan dificultades de desempeño.",
+
+"Fortalezco la confianza de mis colaboradores para tomar decisiones.",
+
+"Evalúo los resultados sin controlar cada paso de la ejecución."
+
+];
+
+const opciones = [
+  "Nunca",
+  "Algunas veces",
+  "Frecuentemente",
+  "Siempre"
+];
+
+let respuestas = Array(12).fill(null);
+let codigoAcceso = "";
+
+function iniciar(){
+
+  codigoAcceso =
+    document.getElementById("codigo").value.trim();
+
+  if(!codigoAcceso){
+    document.getElementById("mensajeInicio").textContent =
+      "Ingresa tu código de acceso.";
+    return;
+  }
+
+  document.getElementById("inicio")
+    .classList.add("hidden");
+
+  document.getElementById("evaluacion")
+    .classList.remove("hidden");
+
+  mostrarPreguntas();
+
+  window.scrollTo(0,0);
+}
+
+function mostrarPreguntas(){
+
+  const contenedor =
+    document.getElementById("preguntas");
+
+  contenedor.innerHTML = "";
+
+  preguntas.forEach((pregunta,i)=>{
+
+    const bloque = document.createElement("div");
+    bloque.className = "question";
+
+    bloque.innerHTML = `
+      <p>${i+1}. ${pregunta}</p>
+      <div class="options">
+        ${opciones.map((opcion,j)=>`
+          <label>
+            <input type="radio"
+              name="pregunta${i}"
+              value="${j+1}"
+              onchange="responder(${i},${j+1})">
+            ${j+1} - ${opcion}
+          </label>
+        `).join("")}
+      </div>
+    `;
+
+    contenedor.appendChild(bloque);
+
+  });
+
+}
+
+function responder(indice,valor){
+
+  respuestas[indice] = valor;
+
+  const contestadas =
+    respuestas.filter(r=>r!==null).length;
+
+  const porcentaje =
+    Math.round(contestadas/12*100);
+
+  document.getElementById("contador").textContent =
+    contestadas+" de 12 respondidas";
+
+  document.getElementById("porcentaje").textContent =
+    porcentaje+"%";
+
+  document.getElementById("progressBar").style.width =
+    porcentaje+"%";
+
+  document.getElementById("btnEnviar").disabled =
+    contestadas!==12;
+
+}
+
+async function enviarResultados(){
+
+  const boton =
+    document.getElementById("btnEnviar");
+
+  const mensaje =
+    document.getElementById("mensajeEnvio");
+
+  if(respuestas.some(r=>r===null)){
+    mensaje.textContent =
+      "Debes responder las 12 afirmaciones.";
+    return;
+  }
+
+  boton.disabled = true;
+  boton.textContent = "Registrando resultado...";
+  mensaje.textContent = "";
+
+  try{
+
+    const respuesta = await fetch(endpoint,{
+      method:"POST",
+      headers:{
+        "Content-Type":"text/plain;charset=UTF-8"
+      },
+      body:JSON.stringify({
+        tipo:"PERFIL_LIDERAZGO",
+        codigo:codigoAcceso,
+        respuestas:respuestas
+      }),
+      redirect:"follow"
+    });
+
+    const datos = await respuesta.json();
+
+    if(datos.success!==true && datos.ok!==true){
+      throw new Error(
+        datos.mensaje ||
+        datos.message ||
+        "No fue posible registrar el resultado."
+      );
+    }
+
+    mostrarResultados(datos);
+    codigoAcceso = "";
+
+  }catch(error){
+
+    mensaje.textContent = error.message;
+
+    boton.disabled = false;
+    boton.textContent =
+      "Finalizar y conocer mi perfil";
+
+  }
+
+}
+
+function mostrarResultados(datos){
+
+  document.getElementById("evaluacion")
+    .classList.add("hidden");
+
+  document.getElementById("resultados")
+    .classList.remove("hidden");
+
+  document.getElementById("nombreGerente").textContent =
+    datos.nombre || "";
+
+  document.getElementById("predominante").textContent =
+    datos.predominante || "";
+
+  document.getElementById("secundario").textContent =
+    datos.secundario || "";
+
+  document.getElementById("menosUtilizado").textContent =
+    datos.menosUtilizado || "";
+
+  document.getElementById("interpretacion").textContent =
+    datos.interpretacion || "";
+
+  document.getElementById("recomendacion").textContent =
+    datos.recomendacion || "";
+
+  const estilos = [
+    {
+      nombre:"S1 - Dirigir",
+      puntos:respuestas[0]+respuestas[4]+respuestas[8],
+      color:"#102b46"
+    },
+    {
+      nombre:"S2 - Entrenar",
+      puntos:respuestas[1]+respuestas[5]+respuestas[9],
+      color:"#3478b8"
+    },
+    {
+      nombre:"S3 - Apoyar",
+      puntos:respuestas[2]+respuestas[6]+respuestas[10],
+      color:"#27936b"
+    },
+    {
+      nombre:"S4 - Delegar",
+      puntos:respuestas[3]+respuestas[7]+respuestas[11],
+      color:"#dcb44f"
+    }
+  ];
+
+  const grafica = document.getElementById("grafica");
+
+  grafica.innerHTML = "";
+
+  estilos.forEach(estilo=>{
+
+    const porcentaje = estilo.puntos/12*100;
+
+    grafica.innerHTML += `
+      <div class="barLabel">
+        <span>${estilo.nombre}</span>
+        <span>${estilo.puntos}/12 |
+          ${porcentaje.toFixed(2)}%</span>
+      </div>
+      <div class="barTrack">
+        <div class="barFill"
+          style="width:${porcentaje}%;
+          background:${estilo.color}">
+        </div>
+      </div>
+    `;
+
+  });
+
+  window.scrollTo(0,0);
+
+}
+
+</script>
+
+</body>
+</html>
+
