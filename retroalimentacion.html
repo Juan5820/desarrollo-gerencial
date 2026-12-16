@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi retroalimentación | Liderazgo Gerencial 2027</title>
+
+<style>
+:root {
+  --azul: #112B45;
+  --dorado: #EAC76B;
+  --verde: #258F70;
+  --corregir: #D9B34D;
+  --desarrollar: #3078B5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #F0F3F7;
+  font-family: Arial, sans-serif;
+  color: var(--azul);
+}
+
+header {
+  background: var(--azul);
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+  border-bottom: 5px solid var(--dorado);
+}
+
+header h4 {
+  color: var(--dorado);
+  letter-spacing: 2px;
+  margin: 0 0 15px;
+  font-size: 13px;
+}
+
+header h1 {
+  font-size: 27px;
+  margin: 10px 0;
+}
+
+header p {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+.contenedor {
+  max-width: 760px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.tarjeta {
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(17,43,69,.09);
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 23px;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.instrucciones {
+  background: #F5F7FA;
+  border-left: 4px solid var(--dorado);
+  padding: 15px;
+  margin: 20px 0;
+  border-radius: 5px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  font-size: 16px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  background: white;
+  color: var(--azul);
+}
+
+.pregunta {
+  margin: 24px 0;
+  padding: 18px;
+  background: #F8FAFC;
+  border-radius: 9px;
+}
+
+.pregunta p {
+  font-size: 14px;
+  color: #526173;
+  margin: 8px 0 14px;
+}
+
+.contador {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+#total {
+  font-size: 25px;
+}
+
+.progreso {
+  display: flex;
+  height: 14px;
+  border-radius: 10px;
+  background: #E2E8F0;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.segmento {
+  height: 100%;
+  transition: width .3s;
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 9px;
+  background: var(--azul);
+  color: white;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.mensaje {
+  font-size: 14px;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+.error {
+  color: #B91C1C;
+}
+
+.correcto {
+  color: var(--verde);
+}
+
+.oculto {
+  display: none;
+}
+
+.resultado {
+  text-align: center;
+}
+
+.resultado h2 {
+  color: var(--verde);
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.indicador {
+  border-radius: 10px;
+  padding: 18px 8px;
+  color: white;
+}
+
+.indicador strong {
+  display: block;
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.indicador span {
+  font-size: 12px;
+}
+
+.bloque {
+  background: #F5F7FA;
+  padding: 20px;
+  border-radius: 9px;
+  margin: 20px 0;
+  text-align: left;
+  border-left: 4px solid var(--dorado);
+}
+
+.bloque h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.enfoque {
+  background: var(--azul);
+  color: var(--dorado);
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.enfoque strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 24px;
+}
+
+footer {
+  text-align: center;
+  color: #64748B;
+  font-size: 12px;
+  padding: 25px;
+  line-height: 1.8;
+}
+
+@media(max-width: 500px) {
+  header h1 {
+    font-size: 22px;
+  }
+
+  .tarjeta {
+    padding: 18px;
+  }
+
+  .indicador strong {
+    font-size: 24px;
+  }
+
+  .indicador {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h4>ESCUELA DE LIDERAZGO GERENCIAL 2027</h4>
+  <h1>¿Cómo estoy retroalimentando a mi equipo?</h1>
+  <p>Curso 02 | Comunicación Efectiva</p>
+</header>
+
+<main class="contenedor">
+
+<section class="tarjeta" id="evaluacion">
+
+  <h2>Reflexiona sobre tu liderazgo</h2>
+
+  <p>
+    Identifica cómo estás utilizando la retroalimentación
+    para reconocer, corregir y desarrollar a tus colaboradores.
+  </p>
+
+  <div class="instrucciones">
+    <strong>Instrucciones:</strong>
+    <p>
+      Piensa en tus últimas 10 conversaciones de
+      retroalimentación con tu equipo. Clasifica cada
+      conversación según su propósito principal.
+      La suma de las tres respuestas debe ser exactamente 10.
+    </p>
+    <p>
+      No existen respuestas correctas o incorrectas.
+      Responde con honestidad.
+    </p>
+  </div>
+
+  <form id="formulario">
+
+    <label for="codigo">Código de acceso individual</label>
+
+    <input
+      type="password"
+      id="codigo"
+      placeholder="Ingresa tu código"
+      autocomplete="off"
+      required
+    >
+
+    <div class="pregunta" style="border-left:4px solid #258F70">
+
+      <label for="reconocer">
+        1. Reconocer
+      </label>
+
+      <p>
+        ¿Cuántas conversaciones estuvieron orientadas
+        a reconocer logros, esfuerzos o comportamientos positivos?
+      </p>
+
+      <select id="reconocer" required></select>
+
+    </div>
+
+    <div class="pregunta" style="border-left:4px solid #D9B34D">
+
+      <label for="corregir">
+        2. Corregir
+      </label>
+
+      <p>
+        ¿Cuántas conversaciones estuvieron orientadas
+        a corregir errores, desviaciones o incumplimientos?
+      </p>
+
+      <select id="corregir" required></select>
+
+    </div>
+
+    <div class="pregunta" style="border-left:4px solid #3078B5">
+
+      <label for="desarrollar">
+        3. Desarrollar
+      </label>
+
+      <p>
+        ¿Cuántas conversaciones estuvieron orientadas
+        a desarrollar habilidades, conocimientos o competencias?
+      </p>
+
+      <select id="desarrollar" required></select>
+
+    </div>
+
+    <div class="contador">
+      <span>Conversaciones registradas</span>
+      <span id="total">0 / 10</span>
+    </div>
+
+    <div class="progreso">
+
+      <div
+        id="barraReconocer"
+        class="segmento"
+        style="background:#258F70;width:0%">
+      </div>
+
+      <div
+        id="barraCorregir"
+        class="segmento"
+        style="background:#D9B34D;width:0%">
+      </div>
+
+      <div
+        id="barraDesarrollar"
+        class="segmento"
+        style="background:#3078B5;width:0%">
+      </div>
+
+    </div>
+
+    <div id="validacion" class="mensaje" aria-live="polite">
+      Selecciona las tres cantidades.
+    </div>
+
+    <button id="enviar" type="submit" disabled>
+      Finalizar evaluación
+    </button>
+
+    <div id="mensaje" class="mensaje" aria-live="polite"></div>
+
+  </form>
+
+</section>
+
+<section class="tarjeta resultado oculto" id="resultados">
+
+  <h2>Evaluación completada</h2>
+
+  <p id="nombre"></p>
+
+  <p>Esta es la distribución de tus últimas 10 conversaciones.</p>
+
+  <div class="indicadores">
+
+    <div class="indicador" style="background:#258F70">
+      Reconocer
+      <strong id="porcentajeR"></strong>
+      <span id="cantidadR"></span>
+    </div>
+
+    <div class="indicador" style="background:#D9B34D;color:#112B45">
+      Corregir
+      <strong id="porcentajeC"></strong>
+      <span id="cantidadC"></span>
+    </div>
+
+    <div class="indicador" style="background:#3078B5">
+      Desarrollar
+      <strong id="porcentajeD"></strong>
+      <span id="cantidadD"></span>
+    </div>
+
+  </div>
+
+  <div class="enfoque">
+    ENFOQUE PREDOMINANTE
+    <strong id="enfoque"></strong>
+  </div>
+
+  <div class="bloque">
+    <h3>Interpretación de tus resultados</h3>
+    <p id="interpretacion"></p>
+  </div>
+
+  <div class="bloque">
+    <h3>Recomendación de desarrollo</h3>
+    <p id="recomendacion"></p>
+  </div>
+
+  <div class="instrucciones">
+    La retroalimentación efectiva no consiste únicamente
+    en corregir. También implica reconocer las fortalezas
+    y desarrollar el potencial de nuestros colaboradores.
+  </div>
+
+  <p class="correcto">
+    Tus resultados fueron registrados correctamente.
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+  ESCUELA DE LIDERAZGO GERENCIAL 2027<br>
+  Distrito Mexicali 1<br>
+  Desarrollo de competencias gerenciales
+</footer>
+
+<script>
+
+const URL_SCRIPT =
+"https://script.google.com/macros/s/AKfycbwJEPpLauq-yNZ9SDBbZxYcH162o0n78wIkTXVtQ0s-P4f_tmUTK42KWiH_yu5bwD3tYg/exec";
+
+const campos = [
+  "reconocer",
+  "corregir",
+  "desarrollar"
+];
+
+let enviando = false;
+
+campos.forEach(id => {
+
+  const select = document.getElementById(id);
+
+  const inicial = document.createElement("option");
+  inicial.value = "";
+  inicial.textContent = "Selecciona una cantidad";
+  inicial.disabled = true;
+  inicial.selected = true;
+  select.appendChild(inicial);
+
+  for (let i = 0; i <= 10; i++) {
+
+    const opcion = document.createElement("option");
+
+    opcion.value = i;
+    opcion.textContent = i;
+
+    select.appendChild(opcion);
+
+  }
+
+  select.addEventListener("change", actualizarTotal);
+
+});
+
+function actualizarTotal() {
+
+  const valores = campos.map(id =>
+    document.getElementById(id).value
+  );
+
+  const completos = valores.every(v => v !== "");
+
+  const cantidades = valores.map(v => Number(v));
+
+  const total = cantidades.reduce((a, b) => a + b, 0);
+
+  document.getElementById("total").textContent =
+    total + " / 10";
+
+  const divisor = Math.max(10, total);
+
+  document.getElementById("barraReconocer").style.width =
+    cantidades[0] / divisor * 100 + "%";
+
+  document.getElementById("barraCorregir").style.width =
+    cantidades[1] / divisor * 100 + "%";
+
+  document.getElementById("barraDesarrollar").style.width =
+    cantidades[2] / divisor * 100 + "%";
+
+  const validacion = document.getElementById("validacion");
+  const boton = document.getElementById("enviar");
+
+  if (completos && total === 10) {
+
+    validacion.textContent =
+      "Correcto. Has registrado las 10 conversaciones.";
+
+    validacion.className = "mensaje correcto";
+
+    boton.disabled = enviando;
+
+  } else {
+
+    validacion.textContent =
+      "Selecciona las tres cantidades. La suma debe ser exactamente 10.";
+
+    validacion.className = "mensaje error";
+
+    boton.disabled = true;
+
+  }
+
+}
+
+document.getElementById("formulario")
+.addEventListener("submit", async function(evento) {
+
+  evento.preventDefault();
+
+  if (enviando) return;
+
+  const codigo =
+    document.getElementById("codigo").value.trim();
+
+  const valores = campos.map(id =>
+    document.getElementById(id).value
+  );
+
+  const respuestas = valores.map(v => Number(v));
+
+  const mensaje = document.getElementById("mensaje");
+  const boton = document.getElementById("enviar");
+
+  if (!codigo) {
+
+    mensaje.textContent = "Ingresa tu código de acceso.";
+    mensaje.className = "mensaje error";
+    return;
+
+  }
+
+  if (
+    valores.some(v => v === "") ||
+    respuestas.some(v =>
+      !Number.isInteger(v) || v < 0 || v > 10
+    ) ||
+    respuestas.reduce((a, b) => a + b, 0) !== 10
+  ) {
+
+    mensaje.textContent =
+      "La suma de las conversaciones debe ser exactamente 10.";
+
+    mensaje.className = "mensaje error";
+
+    return;
+
+  }
+
+  enviando = true;
+  boton.disabled = true;
+  boton.textContent = "Registrando evaluación...";
+
+  mensaje.textContent = "Procesando tus resultados.";
+  mensaje.className = "mensaje";
+
+  try {
+
+    const respuesta = await fetch(URL_SCRIPT, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+
+      body: JSON.stringify({
+
+        tipo: "RETROALIMENTACION",
+        codigo: codigo,
+        respuestas: respuestas
+
+      })
+
+    });
+
+    if (!respuesta.ok) {
+      throw new Error("Error de conexión");
+    }
+
+    const datos = await respuesta.json();
+
+    if (datos.ok !== true) {
+
+      mensaje.textContent =
+        datos.mensaje || "No fue posible registrar la evaluación.";
+
+      mensaje.className = "mensaje error";
+
+      return;
+
+    }
+
+    mostrarResultados(datos);
+
+  } catch (error) {
+
+    mensaje.textContent =
+      "No fue posible confirmar el registro. Verifica tu conexión e intenta nuevamente. Si aparece un aviso de evaluación duplicada, consulta al administrador.";
+
+    mensaje.className = "mensaje error";
+
+  } finally {
+
+    enviando = false;
+
+    boton.textContent = "Finalizar evaluación";
+
+    actualizarTotal();
+
+  }
+
+});
+
+function mostrarResultados(datos) {
+
+  document.getElementById("nombre").textContent =
+    datos.nombre;
+
+  document.getElementById("porcentajeR").textContent =
+    Math.round(datos.porcentajeReconocer * 100) + "%";
+
+  document.getElementById("porcentajeC").textContent =
+    Math.round(datos.porcentajeCorregir * 100) + "%";
+
+  document.getElementById("porcentajeD").textContent =
+    Math.round(datos.porcentajeDesarrollar * 100) + "%";
+
+  document.getElementById("cantidadR").textContent =
+    datos.reconocer + " de 10 conversaciones";
+
+  document.getElementById("cantidadC").textContent =
+    datos.corregir + " de 10 conversaciones";
+
+  document.getElementById("cantidadD").textContent =
+    datos.desarrollar + " de 10 conversaciones";
+
+  document.getElementById("enfoque").textContent =
+    datos.enfoque;
+
+  document.getElementById("interpretacion").textContent =
+    datos.interpretacion;
+
+  document.getElementById("recomendacion").textContent =
+    datos.recomendacion;
+
+  document.getElementById("codigo").value = "";
+
+  document.getElementById("evaluacion")
+    .classList.add("oculto");
+
+  document.getElementById("resultados")
+    .classList.remove("oculto");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+</script>
+
+</body>
+</html>
